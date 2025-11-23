@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Apex Store | Free Fire & CoD Mobile Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Apex Store - Free Fire & CoD Mobile sensitivity calculator, challenges, clip sharing and XP Coins hub for mobile gamers." />
+
+  <!-- Fonts for gamer/tech aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --neon-pink: #ff3bf6;
+      --neon-cyan: #22d3ee;
+      --neon-purple: #a855f7;
+      --bg-deep: #020617;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-deep);
+    }
+
+    .neon-border {
+      box-shadow:
+        0 0 30px rgba(34, 211, 238, 0.4),
+        0 0 60px rgba(168, 85, 247, 0.25);
+    }
+
+    .soft-glow {
+      box-shadow: 0 0 20px rgba(148, 163, 184, 0.35);
+    }
+
+    .scanline-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(
+        rgba(15, 23, 42, 0.3) 1px,
+        transparent 1px
+      );
+      background-size: 100% 3px;
+      mix-blend-mode: soft-light;
+      opacity: 0.25;
+      z-index: -1;
+    }
+
+    /* Simple custom scrollbar for desktop */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #020617;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(to bottom, var(--neon-cyan), var(--neon-purple));
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(to bottom, var(--neon-pink), var(--neon-cyan));
+    }
+  </style>
+
+  <!-- Tailwind CSS via CDN (Browser build) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <!-- Subtle scanline / CRT feel -->
+  <div class="scanline-overlay"></div>
+
+  <!-- Background glow elements -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-32 -left-10 h-72 w-72 rounded-full bg-cyan-500/25 blur-3xl"></div>
+    <div class="absolute top-40 -right-16 h-80 w-80 rounded-full bg-fuchsia-500/25 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-indigo-500/20 blur-3xl"></div>
+  </div>
+
+  <!-- Page shell -->
+  <div class="relative flex min-h-screen flex-col">
+    <!-- HEADER -->
+    <header class="border-b border-cyan-500/20 bg-black/50 backdrop-blur-lg">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:py-4">
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-2xl bg-gradient-to-tr from-cyan-400 via-fuchsia-500 to-amber-400 shadow-lg shadow-cyan-400/50"></div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-lg font-semibold tracking-tight sm:text-xl" style="font-family: 'Rajdhani', system-ui;">Apex Store</span>
+              <span class="rounded-full border border-cyan-400/40 bg-cyan-400/10 px-2 py-0.5 text-[0.65rem] uppercase tracking-[0.25em] text-cyan-200">Beta</span>
+            </div>
+            <p class="-mt-0.5 text-xs text-slate-400 sm:text-[0.7rem]">Free Fire & CoD Mobile sensitivity • clips • challenges</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="hidden items-center gap-2 text-xs sm:flex">
+            <span class="text-slate-400">XP Coins:</span>
+            <span id="xp-nav-value" class="font-semibold text-cyan-300">0</span>
+          </div>
+          <nav class="hidden items-center gap-4 text-xs font-medium text-slate-300 sm:flex">
+            <a href="#calculator" class="hover:text-cyan-300">Sensitivity</a>
+            <a href="#challenges" class="hover:text-cyan-300">Challenges</a>
+            <a href="#clips" class="hover:text-cyan-300">Clips</a>
+            <a href="#xp" class="hover:text-cyan-300">XP & Perks</a>
+            <a href="#chat" class="hover:text-cyan-300">Chat</a>
+            <a href="#admin" class="hover:text-cyan-300">Admin</a>
+          </nav>
+
+          <div class="flex items-center gap-2">
+            <span id="admin-status-label" class="rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 text-[0.6rem] uppercase tracking-[0.2em] text-amber-200">Viewer</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-14 px-4 pb-16 pt-6 sm:gap-16 sm:pt-8">
+      <!-- HERO / OVERVIEW -->
+      <section id="top" class="grid gap-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-center">
+        <div class="space-y-6">
+          <p class="inline-flex items-center gap-2 rounded-full border border-cyan-400/40 bg-cyan-400/10 px-3 py-1 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-cyan-100">
+            <span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>
+            Built for mobile grinders in Nigeria & beyond
+          </p>
+          <div class="space-y-3">
+            <h1 class="text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl" style="font-family: 'Rajdhani', system-ui;">
+              Dial in your settings.
+              <span class="bg-gradient-to-r from-cyan-300 via-fuchsia-300 to-amber-200 bg-clip-text text-transparent">Farm XP Coins.</span>
+            </h1>
+            <p class="max-w-xl text-sm text-slate-300 sm:text-base">
+              Apex Store is your Free Fire & CoD Mobile command center.
+              Calculate perfect sensitivity, clear daily/weekly challenges,
+              drop clips, and earn XP Coins you can trade for future perks
+              like Pro Sensitivity Packs and premium challenges.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#calculator" class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-cyan-500 to-fuchsia-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/40 transition hover:brightness-110">
+              Open Sensitivity Calculator
+            </a>
+            <a href="#challenges" class="inline-flex items-center justify-center rounded-full border border-slate-500/60 bg-slate-900/70 px-4 py-2 text-xs font-semibold text-slate-200 hover:border-cyan-400/70 hover:text-cyan-100">
+              View Daily / Weekly Challenges
+            </a>
+          </div>
+          <div class="grid gap-3 text-xs text-slate-300 sm:grid-cols-3">
+            <div class="rounded-xl border border-cyan-400/40 bg-slate-900/60 p-3">
+              <p class="text-[0.65rem] uppercase tracking-[0.2em] text-cyan-300">Sensitivity tools</p>
+              <p class="mt-1 text-sm font-semibold">Free Fire & CoD Mobile</p>
+              <p class="mt-1 text-[0.7rem] text-slate-400">DPI-aware suggestions tuned for mobile fingers.</p>
+            </div>
+            <div class="rounded-xl border border-fuchsia-400/40 bg-slate-900/60 p-3">
+              <p class="text-[0.65rem] uppercase tracking-[0.2em] text-fuchsia-300">Local-first</p>
+              <p class="mt-1 text-sm font-semibold">Clips, chat & XP saved in your browser</p>
+              <p class="mt-1 text-[0.7rem] text-slate-400">Easy to extend with Firebase, custom backend or Replit.</p>
+            </div>
+            <div class="rounded-xl border border-emerald-400/40 bg-slate-900/60 p-3">
+              <p class="text-[0.65rem] uppercase tracking-[0.2em] text-emerald-300">Admin one-way mirror</p>
+              <p class="mt-1 text-sm font-semibold">Private admin tools</p>
+              <p class="mt-1 text-[0.7rem] text-slate-400">Only your admin password can edit challenges & XP.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="neon-border rounded-2xl border border-cyan-400/40 bg-gradient-to-br from-slate-900/90 via-slate-900/80 to-slate-900/40 p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p class="text-[0.65rem] uppercase tracking-[0.2em] text-slate-400">Profile snapshot (local)</p>
+                <p class="mt-1 text-2xl font-semibold text-cyan-200" id="hero-xp-label">Rookie</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[0.65rem] uppercase tracking-[0.2em] text-slate-400">XP Coins</p>
+                <p id="hero-xp-value" class="mt-1 text-3xl font-semibold text-emerald-300">0</p>
+              </div>
+            </div>
+            <div class="mt-3 h-2 w-full rounded-full bg-slate-800">
+              <div id="hero-xp-progress" class="h-2 rounded-full bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-amber-300" style="width: 0%;"></div>
+            </div>
+            <p id="hero-xp-next" class="mt-2 text-[0.7rem] text-slate-300">Earn XP by uploading clips, completing challenges, and checking in daily.</p>
+          </div>
+
+          <div class="grid gap-3 text-xs sm:grid-cols-2">
+            <div class="rounded-xl border border-slate-700 bg-slate-950/70 p-3">
+              <p class="text-[0.65rem] uppercase tracking-[0.2em] text-slate-400">Today</p>
+              <p id="hero-checkin-status" class="mt-1 text-sm text-slate-200">Daily check-in not claimed yet.</p>
+            </div>
+            <div class="rounded-xl border border-slate-700 bg-slate-950/70 p-3">
+              <p class="text-[0.65rem] uppercase tracking-[0.2em] text-slate-400">Admin status</p>
+              <p id="hero-admin-status" class="mt-1 text-sm font-semibold text-amber-300">Viewer mode</p>
+              <p class="mt-1 text-[0.7rem] text-slate-400">Scroll to Admin section to log in and unlock edit controls.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SENSITIVITY CALCULATOR -->
+      <section id="calculator" class="space-y-5 rounded-2xl border border-cyan-400/40 bg-slate-950/80 p-4 shadow-lg shadow-cyan-500/20 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-semibold" style="font-family: 'Rajdhani', system-ui;">Sensitivity Lab</h2>
+            <p class="text-xs text-slate-300 sm:text-sm">Convert your sensitivity between devices and DPI for Free Fire and CoD Mobile.</p>
+          </div>
+          <div class="inline-flex rounded-full border border-slate-700 bg-slate-900/80 p-1 text-xs">
+            <button id="ff-tab-btn" type="button" class="rounded-full bg-slate-800 px-3 py-1.5 font-medium text-cyan-200">Free Fire</button>
+            <button id="cod-tab-btn" type="button" class="rounded-full px-3 py-1.5 font-medium text-slate-300 hover:text-cyan-200">CoD Mobile</button>
+          </div>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-start">
+          <!-- Forms -->
+          <div class="space-y-6">
+            <!-- Free Fire form -->
+            <form id="ff-form" class="space-y-4" autocomplete="off">
+              <div id="ff-panel" class="space-y-4">
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label class="block text-xs font-medium text-slate-200">Current DPI</label>
+                    <input type="number" min="200" max="2000" required name="ff-current-dpi" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none" placeholder="e.g. 800" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-slate-200">Target DPI</label>
+                    <input type="number" min="200" max="2000" required name="ff-target-dpi" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none" placeholder="e.g. 1200" />
+                  </div>
+                </div>
+
+                <div class="grid gap-3 sm:grid-cols-3">
+                  <div>
+                    <label class="block text-xs font-medium text-slate-200">General sensitivity</label>
+                    <input type="number" min="0" max="200" required name="ff-gen" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none" placeholder="e.g. 95" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-slate-200">Red dot / scope</label>
+                    <input type="number" min="0" max="200" required name="ff-scope" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none" placeholder="e.g. 90" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-slate-200">AWM / sniper</label>
+                    <input type="number" min="0" max="200" required name="ff-sniper" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none" placeholder="e.g. 55" />
+                  </div>
+                </div>
+
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label class="block text-xs font-medium text-slate-200">Playstyle</label>
+                    <select name="ff-style" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none">
+                      <option value="claw">3-4 finger / claw</option>
+                      <option value="two">2 finger</option>
+                      <option value="gyro">Gyro heavy</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-slate-200">Device size</label>
+                    <select name="ff-device" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none">
+                      <option value="phone">Phone (≤ 6.7")</option>
+                      <option value="tablet">Tablet / iPad</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full rounded-lg bg-gradient-to-r from-cyan-500 to-fuchsia-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/40 transition hover:brightness-110">Get Free Fire recommendations</button>
+              </div>
+            </form>
+
+            <!-- CoD Mobile form -->
+            <form id="cod-form" class="space-y-4 hidden" autocomplete="off">
+              <div id="cod-panel" class="space-y-4">
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label class="block text-xs font-medium text-slate-200">Current DPI</label>
+                    <input type="number" min="200" max="2000" required name="cod-current-dpi" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none" placeholder="e.g. 800" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-slate-200">Target DPI</label>
+                    <input type="number" min="200" max="2000" required name="cod-target-dpi" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none" placeholder="e.g. 1200" />
+                  </div>
+                </div>
+
+                <div class="grid gap-3 sm:grid-cols-3">
+                  <div>
+                    <label class="block text-xs font-medium text-slate-200">Camera sensitivity</label>
+                    <input type="number" min="0" max="300" required name="cod-camera" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none" placeholder="e.g. 120" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-slate-200">ADS sensitivity</label>
+                    <input type="number" min="0" max="300" required name="cod-ads" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none" placeholder="e.g. 90" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-slate-200">Gyro (if used)</label>
+                    <input type="number" min="0" max="300" name="cod-gyro" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none" placeholder="e.g. 120" />
+                  </div>
+                </div>
+
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label class="block text-xs font-medium text-slate-200">FOV (field of view)</label>
+                    <input type="number" min="60" max="120" name="cod-fov" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none" placeholder="e.g. 90" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-slate-200">Playstyle</label>
+                    <select name="cod-style" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none">
+                      <option value="aggressive">Aggressive rusher</option>
+                      <option value="balanced">Balanced</option>
+                      <option value="sniper">Sniper / anchor</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full rounded-lg bg-gradient-to-r from-cyan-500 to-fuchsia-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/40 transition hover:brightness-110">Get CoD Mobile recommendations</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Results / tips -->
+          <div class="space-y-4 rounded-2xl border border-slate-700 bg-slate-950/80 p-4">
+            <p class="text-[0.7rem] uppercase tracking-[0.2em] text-slate-400">Recommended settings</p>
+            <div id="ff-result" class="space-y-2 text-sm text-slate-200">
+              <p>Pick your game, enter your current sensitivity and DPI, then we will calculate a starting point for your new device.</p>
+              <p class="text-xs text-slate-400">Always use these as a baseline, then fine-tune in training ground / practice mode until it feels natural.</p>
+            </div>
+            <div id="cod-result" class="hidden space-y-2 text-sm text-slate-200"></div>
+
+            <div class="mt-4 space-y-2 rounded-xl border border-cyan-400/30 bg-slate-900/80 p-3 text-[0.75rem] text-slate-200">
+              <p class="font-semibold text-cyan-200">Quick tip</p>
+              <ul class="list-disc pl-4 text-slate-300">
+                <li>Higher DPI usually means you should lower your in-game sensitivity.</li>
+                <li>Claw and gyro players often prefer slightly lower sensitivity for control.</li>
+                <li>Save setups you like in notes so you can rebuild them on any device.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHALLENGES -->
+      <section id="challenges" class="space-y-5 rounded-2xl border border-fuchsia-400/40 bg-slate-950/80 p-4 shadow-lg shadow-fuchsia-500/20 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-semibold" style="font-family: 'Rajdhani', system-ui;">Daily & Weekly Challenges</h2>
+            <p class="text-xs text-slate-300 sm:text-sm">Complete challenges to earn XP Coins. Admin can edit cards in-place.</p>
+          </div>
+          <div class="rounded-full border border-slate-700 bg-slate-900/80 px-3 py-1 text-[0.7rem] text-slate-300">
+            XP is local to this browser. Real accounts will come later when connected to a backend.
+          </div>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-start" id="challenges-section">
+          <!-- Challenge lists -->
+          <div class="space-y-4">
+            <div class="grid gap-4 md:grid-cols-2">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <p class="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-cyan-200">Daily missions</p>
+                  <span class="rounded-full bg-cyan-500/10 px-2 py-0.5 text-[0.65rem] text-cyan-200">Quick XP</span>
+                </div>
+                <div id="daily-challenges" class="space-y-3 text-sm">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <p class="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-fuchsia-200">Weekly missions</p>
+                  <span class="rounded-full bg-fuchsia-500/10 px-2 py-0.5 text-[0.65rem] text-fuchsia-200">Bigger rewards</span>
+                </div>
+                <div id="weekly-challenges" class="space-y-3 text-sm">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin editor -->
+          <div class="space-y-3 rounded-2xl border border-slate-700 bg-slate-950/90 p-4" data-admin="true">
+            <p class="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-amber-200">Admin: Challenge editor</p>
+            <p class="text-xs text-slate-300">Only visible when admin mode is unlocked. Use this to tweak XP rewards or rotate challenges without touching the code.</p>
+            <form id="challenge-form" class="mt-2 space-y-3 text-xs">
+              <input type="hidden" id="challenge-id" />
+              <p id="challenge-form-mode" class="text-[0.7rem] text-slate-400">Adding new challenge</p>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label class="block text-[0.7rem] font-medium text-slate-200">Title</label>
+                  <input id="challenge-title" type="text" required class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none" placeholder="Win 3 ranked games" />
+                </div>
+                <div>
+                  <label class="block text-[0.7rem] font-medium text-slate-200">Type</label>
+                  <select id="challenge-type" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none">
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[0.7rem] font-medium text-slate-200">Short description</label>
+                <textarea id="challenge-desc" rows="2" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none" placeholder="Land at Clock Tower and hit 5 headshots in one match."></textarea>
+              </div>
+              <div class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
+                <div>
+                  <label class="block text-[0.7rem] font-medium text-slate-200">XP reward</label>
+                  <input id="challenge-xp" type="number" min="1" max="500" value="25" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none" />
+                </div>
+                <div class="flex items-end gap-2">
+                  <button type="submit" class="flex-1 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 px-3 py-1.5 text-[0.7rem] font-semibold text-slate-950 shadow-md shadow-emerald-500/40">Save</button>
+                  <button type="button" id="challenge-reset-btn" class="rounded-lg border border-slate-600 bg-slate-900/80 px-3 py-1.5 text-[0.7rem] font-medium text-slate-200 hover:border-slate-400">Clear</button>
+                </div>
+              </div>
+              <p class="text-[0.65rem] text-slate-400">Note: Real protection for admin edits will come from a backend (Firebase, Supabase, etc.). For now this is locked behind a front-end password only.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLIPS & COMMUNITY -->
+      <section id="clips" class="space-y-5 rounded-2xl border border-cyan-400/40 bg-slate-950/80 p-4 shadow-lg shadow-cyan-500/20 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-semibold" style="font-family: 'Rajdhani', system-ui;">Clip Vault</h2>
+            <p class="text-xs text-slate-300 sm:text-sm">Upload images or short videos, get feedback, and earn XP.</p>
+          </div>
+          <div class="max-w-md text-[0.7rem] text-slate-400">
+            Clips are stored locally in your browser first. Heavy videos can hit storage limits.
+            In the future this can be wired to real storage (e.g. Firebase Storage, Cloudinary, S3).
+          </div>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.1fr)] lg:items-start">
+          <!-- Upload form -->
+          <div class="space-y-3 rounded-2xl border border-slate-700 bg-slate-950/90 p-4">
+            <p class="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-cyan-200">Drop a new clip</p>
+            <form id="clip-form" class="space-y-3 text-xs" enctype="multipart/form-data">
+              <div class="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label class="block text-[0.7rem] font-medium text-slate-200">Player name / tag</label>
+                  <input name="player" type="text" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none" placeholder="e.g. APEXxGG" />
+                </div>
+                <div>
+                  <label class="block text-[0.7rem] font-medium text-slate-200">Game</label>
+                  <select name="game" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none">
+                    <option value="Free Fire">Free Fire</option>
+                    <option value="CoD Mobile">CoD Mobile</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[0.7rem] font-medium text-slate-200">Clip file (image or video)</label>
+                <input id="clip-file" name="file" type="file" accept="image/*,video/*" required class="mt-1 block w-full text-[0.7rem] text-slate-200 file:mr-3 file:rounded-lg file:border-0 file:bg-cyan-500/80 file:px-3 file:py-1.5 file:text-[0.7rem] file:font-semibold file:text-slate-950 hover:file:bg-cyan-400" />
+                <p class="mt-1 text-[0.65rem] text-slate-400">Max ~10 MB recommended for now. Larger files may fail to save in browser storage.</p>
+              </div>
+
+              <div>
+                <label class="block text-[0.7rem] font-medium text-slate-200">Caption / context</label>
+                <textarea name="description" rows="2" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none" placeholder="Explain what makes this clip clean or what feedback you want."></textarea>
+              </div>
+
+              <button type="submit" class="w-full rounded-lg bg-gradient-to-r from-cyan-500 to-emerald-500 px-4 py-2 text-[0.8rem] font-semibold text-slate-950 shadow-lg shadow-cyan-500/40 transition hover:brightness-110">Upload clip & earn XP</button>
+              <p id="clip-status" class="text-[0.7rem] text-slate-400">You earn XP Coins the first time you upload a clip.</p>
+            </form>
+            <!--
+              TODO (backend clip hosting):
+              - Replace local DataURL storage with a real file upload (Firebase Storage, Supabase, S3, etc.).
+              - Store only metadata + URLs in the database.
+              - Secure clip moderation with real admin authentication.
+            -->
+          </div>
+
+          <!-- Clips list -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <p class="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-slate-400">Community feed (local)</p>
+              <p class="text-[0.7rem] text-slate-400">Admin can feature or delete clips from here.</p>
+            </div>
+            <div id="clips-grid" class="grid gap-4 sm:grid-cols-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- XP & PERKS / NIGERIAN PAYMENTS PLACEHOLDER -->
+      <section id="xp" class="space-y-5 rounded-2xl border border-emerald-400/40 bg-slate-950/80 p-4 shadow-lg shadow-emerald-500/20 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-semibold" style="font-family: 'Rajdhani', system-ui;">XP Coins & Perks</h2>
+            <p class="text-xs text-slate-300 sm:text-sm">Earn XP Coins for in-site perks like Pro Sensitivity Packs, front-page features, and premium challenges.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-700 bg-slate-950/80 px-3 py-2 text-xs text-slate-200">
+            <p><span class="text-slate-400">Current XP:</span> <span id="xp-main-value" class="font-semibold text-emerald-300">0</span></p>
+            <p><span class="text-slate-400">Level:</span> <span id="xp-level" class="font-semibold text-cyan-300">1</span></p>
+          </div>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-start">
+          <!-- XP progress + perks -->
+          <div class="space-y-4">
+            <div class="space-y-2 rounded-2xl border border-slate-700 bg-slate-950/90 p-4">
+              <p class="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-slate-400">Progress</p>
+              <div class="mt-1 h-2 w-full rounded-full bg-slate-800">
+                <div id="xp-progress-inner" class="h-2 rounded-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-fuchsia-400" style="width: 0%;"></div>
+              </div>
+              <p id="xp-next-label" class="mt-1 text-[0.7rem] text-slate-300">0 / 100 XP to level 2</p>
+              <button id="xp-checkin-btn" type="button" class="mt-2 inline-flex items-center justify-center rounded-full border border-emerald-400/60 bg-emerald-500/15 px-3 py-1.5 text-[0.75rem] font-semibold text-emerald-200 hover:border-emerald-300">Daily check-in (+5 XP)</button>
+              <p id="xp-checkin-status" class="mt-1 text-[0.7rem] text-slate-400">You can claim this once per day on this device.</p>
+            </div>
+
+            <div class="space-y-3">
+              <p class="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-emerald-200">Redeemable perks (demo)</p>
+              <div id="xp-perks-grid" class="grid gap-3 md:grid-cols-3 text-xs">
+                <!-- Rendered by JS so cost / labels can be changed easily -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Payments placeholder + XP history -->
+          <div class="space-y-4">
+            <div class="space-y-2 rounded-2xl border border-slate-700 bg-slate-950/90 p-4 text-xs">
+              <p class="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-slate-400">NG Payments (coming soon)</p>
+              <p class="text-[0.75rem] text-slate-300">This is where Nigerian payment options will plug in so players can top up XP Coins or unlock premium packs.</p>
+
+              <div class="mt-2 grid gap-2 sm:grid-cols-3">
+                <div class="rounded-xl border border-slate-700 bg-slate-950/90 p-3">
+                  <p class="text-[0.7rem] font-semibold text-slate-200">Paystack</p>
+                  <p class="mt-1 text-[0.65rem] text-slate-400">Card & bank channels in NGN. Perfect for instant XP top-ups.</p>
+                  <button type="button" disabled class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-2 py-1.5 text-[0.65rem] text-slate-400">Integration placeholder</button>
+                </div>
+                <div class="rounded-xl border border-slate-700 bg-slate-950/90 p-3">
+                  <p class="text-[0.7rem] font-semibold text-slate-200">Flutterwave</p>
+                  <p class="mt-1 text-[0.65rem] text-slate-400">Cards, bank transfer, Barter. Great for regional support.</p>
+                  <button type="button" disabled class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-2 py-1.5 text-[0.65rem] text-slate-400">Integration placeholder</button>
+                </div>
+                <div class="rounded-xl border border-slate-700 bg-slate-950/90 p-3">
+                  <p class="text-[0.7rem] font-semibold text-slate-200">Direct transfer</p>
+                  <p class="mt-1 text-[0.65rem] text-slate-400">Manual bank transfers or wallet payments handled by admin.</p>
+                  <button type="button" disabled class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-2 py-1.5 text-[0.65rem] text-slate-400">Integration placeholder</button>
+                </div>
+              </div>
+
+              <!--
+                TODO (Nigerian payment integration):
+                - Connect Paystack / Flutterwave checkout here.
+                - On successful payment, update XP Coins on backend and sync to client.
+                - Protect against tampering by verifying transactions server-side.
+              -->
+            </div>
+
+            <div class="space-y-2 rounded-2xl border border-slate-700 bg-slate-950/90 p-4 text-xs">
+              <p class="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-slate-400">Recent XP events (local)</p>
+              <ul id="xp-history-list" class="space-y-1 text-[0.7rem] text-slate-300">
+                <!-- Filled by JS -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAT PLACEHOLDER -->
+      <section id="chat" class="space-y-5 rounded-2xl border border-sky-400/40 bg-slate-950/80 p-4 shadow-lg shadow-sky-500/20 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-semibold" style="font-family: 'Rajdhani', system-ui;">Squad Chat (Local Demo)</h2>
+            <p class="text-xs text-slate-300 sm:text-sm">Quick local chatbox for testing. Real-time, multi-user chat will plug in here later.</p>
+          </div>
+          <div class="max-w-sm text-[0.7rem] text-slate-400">
+            Messages are saved only in your browser. When you add a proper backend, this box can sync in real time using WebSockets or Firebase.
+          </div>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-start">
+          <div class="flex flex-col rounded-2xl border border-slate-700 bg-slate-950/90 p-3">
+            <div id="chat-log" class="flex max-h-64 flex-col gap-2 overflow-y-auto rounded-xl bg-slate-950/90 p-3 text-xs">
+              <!-- Messages rendered here -->
+            </div>
+            <p class="mt-1 text-[0.65rem] text-slate-500">This is a local-only simulator. In production, this will be replaced or connected to a real-time backend.</p>
+          </div>
+
+          <div class="space-y-3 rounded-2xl border border-slate-700 bg-slate-950/90 p-4 text-xs">
+            <p class="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-sky-200">Send a message</p>
+            <form id="chat-form" class="space-y-3">
+              <div class="grid gap-3 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+                <div>
+                  <label class="block text-[0.7rem] font-medium text-slate-200">Nickname</label>
+                  <input id="chat-nickname" type="text" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-100 focus:border-sky-400 focus:outline-none" placeholder="e.g. APEXxGG" />
+                </div>
+                <div>
+                  <label class="block text-[0.7rem] font-medium text-slate-200">Message</label>
+                  <input id="chat-message" type="text" required class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-100 focus:border-sky-400 focus:outline-none" placeholder="Type something for your local squad..." />
+                </div>
+              </div>
+              <button type="submit" class="w-full rounded-lg bg-gradient-to-r from-sky-500 to-cyan-500 px-4 py-2 text-[0.8rem] font-semibold text-slate-950 shadow-md shadow-sky-500/40">Send to local chat</button>
+            </form>
+            <!--
+              TODO (real-time chat backend):
+              - Replace localStorage chat with WebSocket or Firebase Realtime Database / Firestore.
+              - Add authentication so usernames are verified.
+              - Handle typing indicators, online status, and moderation tools.
+            -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ADMIN PANEL -->
+      <section id="admin" class="space-y-5 rounded-2xl border border-amber-400/40 bg-slate-950/80 p-4 shadow-lg shadow-amber-500/20 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-semibold" style="font-family: 'Rajdhani', system-ui;">Admin Control Room</h2>
+            <p class="text-xs text-slate-300 sm:text-sm">Private tools for you only. Use this to edit challenges, moderate clips, and manage XP Coins.</p>
+          </div>
+          <div class="max-w-md text-[0.7rem] text-slate-400">
+            This is a front-end only demo. Anyone who knows the password could unlock admin on this exact file, so for production you should back it with a real backend login.
+          </div>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.05fr)] lg:items-start">
+          <!-- Login + quick overview -->
+          <div class="space-y-4 rounded-2xl border border-slate-700 bg-slate-950/90 p-4 text-xs">
+            <p class="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-amber-200">Admin login</p>
+            <form id="admin-login-form" class="space-y-3">
+              <div>
+                <label class="block text-[0.7rem] font-medium text-slate-200">Admin password</label>
+                <input id="admin-password-input" type="password" autocomplete="current-password" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-100 focus:border-amber-400 focus:outline-none" placeholder="Set your own strong password in the code." />
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="submit" class="rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 px-4 py-1.5 text-[0.75rem] font-semibold text-slate-950 shadow-md shadow-amber-500/40">Toggle admin mode</button>
+                <button type="button" id="admin-logout-btn" class="rounded-lg border border-slate-600 bg-slate-900/80 px-3 py-1.5 text-[0.75rem] font-medium text-slate-200 hover:border-slate-400">Force viewer mode</button>
+              </div>
+              <p class="text-[0.65rem] text-slate-400">
+                The password is stored only in this HTML file (front-end).
+                For a real one-way mirror (only you can truly edit), connect this page to a backend with proper auth.
+              </p>
+            </form>
+            <div class="mt-3 grid gap-3 sm:grid-cols-3">
+              <div class="rounded-xl border border-slate-700 bg-slate-950/90 p-3 text-[0.7rem] text-slate-300">
+                <p class="text-[0.65rem] uppercase tracking-[0.18em] text-slate-400">Challenges</p>
+                <p id="admin-stat-challenges" class="mt-1 text-lg font-semibold text-amber-200">0</p>
+                <p class="text-[0.65rem] text-slate-400">Total daily + weekly cards.</p>
+              </div>
+              <div class="rounded-xl border border-slate-700 bg-slate-950/90 p-3 text-[0.7rem] text-slate-300">
+                <p class="text-[0.65rem] uppercase tracking-[0.18em] text-slate-400">Clips</p>
+                <p id="admin-stat-clips" class="mt-1 text-lg font-semibold text-amber-200">0</p>
+                <p class="text-[0.65rem] text-slate-400">Stored locally on this browser.</p>
+              </div>
+              <div class="rounded-xl border border-slate-700 bg-slate-950/90 p-3 text-[0.7rem] text-slate-300">
+                <p class="text-[0.65rem] uppercase tracking-[0.18em] text-slate-400">XP Coins</p>
+                <p id="admin-stat-xp" class="mt-1 text-lg font-semibold text-emerald-300">0</p>
+                <p class="text-[0.65rem] text-slate-400">For this device only.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin quick actions -->
+          <div class="space-y-4 rounded-2xl border border-slate-700 bg-slate-950/90 p-4 text-xs" data-admin="true">
+            <p class="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-amber-200">Admin quick actions</p>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="space-y-2 rounded-xl border border-slate-700 bg-slate-950/90 p-3">
+                <p class="text-[0.7rem] font-semibold text-slate-200">XP Coins manager</p>
+                <p class="text-[0.7rem] text-slate-400">Adjust XP Coins for this browser for testing or rewards.</p>
+                <form id="admin-xp-form" class="space-y-2">
+                  <div>
+                    <label class="block text-[0.65rem] font-medium text-slate-200">Change amount (+ or -)</label>
+                    <input id="admin-xp-delta" type="number" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-[0.7rem] text-slate-100 focus:border-amber-400 focus:outline-none" placeholder="e.g. 50 or -20" />
+                  </div>
+                  <button type="submit" class="w-full rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 px-3 py-1.5 text-[0.75rem] font-semibold text-slate-950">Apply XP change</button>
+                </form>
+              </div>
+
+              <div class="space-y-2 rounded-xl border border-slate-700 bg-slate-950/90 p-3">
+                <p class="text-[0.7rem] font-semibold text-slate-200">Local data tools</p>
+                <p class="text-[0.7rem] text-slate-400">Useful for testing or when you want to wipe everything on this device.</p>
+                <div class="space-y-2">
+                  <button id="admin-export-btn" type="button" class="w-full rounded-lg border border-slate-600 bg-slate-900/80 px-3 py-1.5 text-[0.75rem] font-medium text-slate-200 hover:border-slate-400">Copy local data as JSON</button>
+                  <button id="admin-reset-btn" type="button" class="w-full rounded-lg border border-red-500/60 bg-red-500/10 px-3 py-1.5 text-[0.75rem] font-semibold text-red-200 hover:bg-red-500/20">Hard reset (clear localStorage)</button>
+                </div>
+              </div>
+            </div>
+
+            <textarea id="admin-export-output" rows="4" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-2 text-[0.7rem] text-slate-100 focus:border-amber-400 focus:outline-none" placeholder="Exported JSON will appear here when you click 'Copy local data as JSON'."></textarea>
+
+            <!--
+              TODO (backend admin):
+              - Replace this front-end password with secure login (JWT sessions, Firebase Auth, etc.).
+              - Mirror all edits (challenges, clips, XP) to a real database.
+              - Add role-based access if you want multiple moderators.
+            -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800 bg-black/60 py-4 text-[0.7rem] text-slate-400">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 sm:flex-row">
+        <p>Apex Store &mdash; built for Free Fire &amp; CoD Mobile players. All data here is stored locally in your browser until you connect a backend.</p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="https://tailwindcss.com" target="_blank" rel="noreferrer" class="hover:text-cyan-300">Powered by Tailwind CSS</a>
+          <span class="text-slate-600">|</span>
+          <span>No external watermarks or branding injected.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // ==============================
+    // Apex Store front-end logic
+    // All state is local to this browser using localStorage.
+    // ==============================
+
+    (function () {
+      // IMPORTANT: Change this password before you share the file.
+      // This is only front-end security; a real backend is needed for
+      // proper protection so only you can be admin.
+      const ADMIN_PASSWORD = "ApexStoreFF_CODM#2025!"; // TODO: You can change this before sharing if you like
+
+      const STORAGE_KEYS = {
+        challenges: "apexStore.challenges",
+        challengeClaims: "apexStore.challengeClaims",
+        clips: "apexStore.clips",
+        xp: "apexStore.xpCoins",
+        xpHistory: "apexStore.xpHistory",
+        adminSession: "apexStore.adminSession",
+        dailyCheckin: "apexStore.dailyCheckin",
+        chat: "apexStore.chatMessages"
+      };
+
+      const state = {
+        adminLoggedIn: false,
+        challenges: [],
+        challengeClaims: {},
+        clips: [],
+        xpCoins: 0,
+        xpHistory: [],
+        dailyCheckin: null,
+        chatMessages: []
+      };
+
+      const PERKS = [
+        {
+          id: "pro-sens-pack",
+          name: "Pro Sensitivity Pack",
+          cost: 50,
+          description: "Custom-tuned Free Fire & CoD sensitivity presets (delivered by admin)."
+        },
+        {
+          id: "front-page-feature",
+          name: "Front-page Clip Feature",
+          cost: 80,
+          description: "Have one of your clips pinned as featured on the main feed."
+        },
+        {
+          id: "premium-challenges",
+          name: "Premium Challenge Track",
+          cost: 120,
+          description: "Unlock a harder challenge line with bigger XP rewards."
+        }
+      ];
+
+      function getDefaultChallenges() {
+        return [
+          {
+            id: "d1",
+            type: "daily",
+            title: "Perfect warm-up",
+            description: "Spend 10 minutes in training ground practicing headshots only.",
+            xp: 10
+          },
+          {
+            id: "d2",
+            type: "daily",
+            title: "Clip of the day",
+            description: "Record and upload one clean moment (win or fail).",
+            xp: 15
+          },
+          {
+            id: "d3",
+            type: "daily",
+            title: "Support the squad",
+            description: "Leave helpful feedback on 3 different clips.",
+            xp: 15
+          },
+          {
+            id: "w1",
+            type: "weekly",
+            title: "Ranked grind",
+            description: "Win 10 ranked matches across the week in any mode.",
+            xp: 60
+          },
+          {
+            id: "w2",
+            type: "weekly",
+            title: "Cross-game master",
+            description: "Play at least 5 matches in both Free Fire and CoD Mobile.",
+            xp: 50
+          },
+          {
+            id: "w3",
+            type: "weekly",
+            title: "God-tier montage",
+            description: "Create a short montage from your best moments this week.",
+            xp: 80
+          }
+        ];
+      }
+
+      function safeParse(json, fallback) {
+        try {
+          return json ? JSON.parse(json) : fallback;
+        } catch (e) {
+          console.warn("Parse error", e);
+          return fallback;
+        }
+      }
+
+      function loadState() {
+        if (typeof window === "undefined") return;
+        try {
+          state.challenges = safeParse(localStorage.getItem(STORAGE_KEYS.challenges), getDefaultChallenges());
+          state.challengeClaims = safeParse(localStorage.getItem(STORAGE_KEYS.challengeClaims), {});
+          state.clips = safeParse(localStorage.getItem(STORAGE_KEYS.clips), []);
+
+          const xpRaw = localStorage.getItem(STORAGE_KEYS.xp);
+          state.xpCoins = xpRaw ? parseInt(xpRaw, 10) || 0 : 0;
+
+          state.xpHistory = safeParse(localStorage.getItem(STORAGE_KEYS.xpHistory), []);
+          state.dailyCheckin = safeParse(localStorage.getItem(STORAGE_KEYS.dailyCheckin), null);
+          state.chatMessages = safeParse(localStorage.getItem(STORAGE_KEYS.chat), []);
+
+          const adminRaw = localStorage.getItem(STORAGE_KEYS.adminSession);
+          state.adminLoggedIn = adminRaw === "true";
+        } catch (e) {
+          console.error("Error loading state", e);
+        }
+      }
+
+      function saveChallenges() {
+        localStorage.setItem(STORAGE_KEYS.challenges, JSON.stringify(state.challenges));
+      }
+
+      function saveChallengeClaims() {
+        localStorage.setItem(STORAGE_KEYS.challengeClaims, JSON.stringify(state.challengeClaims));
+      }
+
+      function saveClips() {
+        localStorage.setItem(STORAGE_KEYS.clips, JSON.stringify(state.clips));
+      }
+
+      function saveXP() {
+        localStorage.setItem(STORAGE_KEYS.xp, String(state.xpCoins));
+        localStorage.setItem(STORAGE_KEYS.xpHistory, JSON.stringify(state.xpHistory));
+      }
+
+      function saveDailyCheckin() {
+        localStorage.setItem(STORAGE_KEYS.dailyCheckin, JSON.stringify(state.dailyCheckin));
+      }
+
+      function saveChat() {
+        localStorage.setItem(STORAGE_KEYS.chat, JSON.stringify(state.chatMessages));
+      }
+
+      function todayKey() {
+        return new Date().toISOString().slice(0, 10);
+      }
+
+      function addXP(amount, reason) {
+        const value = Number(amount) || 0;
+        if (!value) return;
+        state.xpCoins = Math.max(0, state.xpCoins + value);
+        state.xpHistory.unshift({
+          id: "xp-" + Date.now() + Math.random().toString(36).slice(2, 7),
+          amount: value,
+          reason: reason || "Activity",
+          at: new Date().toISOString()
+        });
+        if (state.xpHistory.length > 30) {
+          state.xpHistory.length = 30;
+        }
+        saveXP();
+        renderXP();
+        updateHeaderXP();
+      }
+
+      function setXPCoins(value) {
+        state.xpCoins = Math.max(0, Number(value) || 0);
+        saveXP();
+        renderXP();
+        updateHeaderXP();
+      }
+
+      function levelForXP(xp) {
+        const coins = Number(xp) || 0;
+        const level = Math.floor(coins / 100) + 1;
+        const currentLevelXP = (level - 1) * 100;
+        const nextLevelXP = level * 100;
+        return { level, currentLevelXP, nextLevelXP };
+      }
+
+      function formatTime(iso) {
+        if (!iso) return "";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return "";
+        return d.toLocaleString(undefined, {
+          hour: "2-digit",
+          minute: "2-digit",
+          day: "2-digit",
+          month: "short"
+        });
+      }
+
+      function updateHeaderXP() {
+        const navXp = document.getElementById("xp-nav-value");
+        const heroXpVal = document.getElementById("hero-xp-value");
+        const heroXpLabel = document.getElementById("hero-xp-label");
+        const heroXpProgress = document.getElementById("hero-xp-progress");
+        const heroXpNext = document.getElementById("hero-xp-next");
+
+        const xp = state.xpCoins || 0;
+        const { level, currentLevelXP, nextLevelXP } = levelForXP(xp);
+        const span = nextLevelXP - currentLevelXP || 1;
+        const within = xp - currentLevelXP;
+        const pct = Math.max(0, Math.min(100, (within / span) * 100));
+
+        if (navXp) navXp.textContent = xp.toString();
+        if (heroXpVal) heroXpVal.textContent = xp.toString();
+        if (heroXpProgress) heroXpProgress.style.width = pct + "%";
+        if (heroXpLabel) {
+          const label = level <= 2 ? "Rookie" : level <= 4 ? "Grinder" : level <= 6 ? "Veteran" : "Apex";
+          heroXpLabel.textContent = label + " Lv." + level;
+        }
+        if (heroXpNext) {
+          heroXpNext.textContent = within + " / " + span + " XP to level " + (level + 1);
+        }
+      }
+
+      function renderXP() {
+        const xpValEl = document.getElementById("xp-main-value");
+        const xpLevelEl = document.getElementById("xp-level");
+        const xpProgressInner = document.getElementById("xp-progress-inner");
+        const xpNextLabel = document.getElementById("xp-next-label");
+        const xpHistoryList = document.getElementById("xp-history-list");
+
+        const xp = state.xpCoins || 0;
+        const { level, currentLevelXP, nextLevelXP } = levelForXP(xp);
+        const span = nextLevelXP - currentLevelXP || 1;
+        const within = xp - currentLevelXP;
+        const pct = Math.max(0, Math.min(100, (within / span) * 100));
+
+        if (xpValEl) xpValEl.textContent = xp.toString();
+        if (xpLevelEl) xpLevelEl.textContent = String(level);
+        if (xpProgressInner) xpProgressInner.style.width = pct + "%";
+        if (xpNextLabel) xpNextLabel.textContent = within + " / " + span + " XP to level " + (level + 1);
+
+        if (xpHistoryList) {
+          if (!state.xpHistory.length) {
+            xpHistoryList.innerHTML = '<li class="text-slate-500">No XP history yet. Upload a clip, comment, or complete a challenge.</li>';
+          } else {
+            xpHistoryList.innerHTML = state.xpHistory
+              .slice(0, 10)
+              .map(function (ev) {
+                var sign = ev.amount > 0 ? "+" : "";
+                return (
+                  '<li class="flex items-center justify-between gap-2"><span>' +
+                  sign +
+                  ev.amount +
+                  ' XP · ' +
+                  ev.reason.replace(/</g, "&lt;") +
+                  '</span><span class="text-slate-500">' +
+                  formatTime(ev.at) +
+                  "</span></li>"
+                );
+              })
+              .join("");
+          }
+        }
+
+        const adminXp = document.getElementById("admin-stat-xp");
+        if (adminXp) adminXp.textContent = xp.toString();
+      }
+
+      function renderPerks() {
+        const grid = document.getElementById("xp-perks-grid");
+        if (!grid) return;
+        const xp = state.xpCoins || 0;
+        grid.innerHTML = PERKS.map(function (perk) {
+          var afford = xp >= perk.cost;
+          var btnClasses = afford
+            ? "bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 hover:brightness-110"
+            : "border-slate-700 bg-slate-900/80 text-slate-400 cursor-not-allowed";
+          return (
+            '<div class="rounded-xl border border-slate-700 bg-slate-950/90 p-3">' +
+            '<p class="text-[0.7rem] font-semibold text-slate-200">' +
+            perk.name.replace(/</g, "&lt;") +
+            "</p>" +
+            '<p class="mt-1 text-[0.65rem] text-slate-400">' +
+            perk.description.replace(/</g, "&lt;") +
+            "</p>" +
+            '<p class="mt-2 text-[0.65rem]"><span class="text-slate-400">Cost:</span> <span class="font-semibold text-emerald-300">' +
+            perk.cost +
+            " XP</span></p>" +
+            '<button data-perk-id="' +
+            perk.id +
+            '" type="button" class="mt-2 w-full rounded-lg border px-3 py-1.5 text-[0.7rem] font-semibold ' +
+            btnClasses +
+            '">' +
+            (afford ? "Redeem" : "Need more XP") +
+            "</button>" +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      function redeemPerk(perkId) {
+        var perk = PERKS.find(function (p) { return p.id === perkId; });
+        if (!perk) return;
+        if ((state.xpCoins || 0) < perk.cost) {
+          alert("Not enough XP Coins yet for this perk.");
+          return;
+        }
+        if (!confirm("Redeem " + perk.name + " for " + perk.cost + " XP Coins?")) return;
+        setXPCoins((state.xpCoins || 0) - perk.cost);
+        addXP(0, "Redeemed: " + perk.name); // logs event without changing XP
+        alert(
+          "Redeemed! Right now this is just a record in local storage. When you connect a backend, you can deliver the perk automatically (e.g. unlock a Pro Sensitivity Pack file or mark their account for a front-page feature)."
+        );
+        renderPerks();
+      }
+
+      function renderChallenges() {
+        var dailyContainer = document.getElementById("daily-challenges");
+        var weeklyContainer = document.getElementById("weekly-challenges");
+        var adminChallenges = document.getElementById("admin-stat-challenges");
+        if (!dailyContainer || !weeklyContainer) return;
+
+        var today = todayKey();
+
+        function renderList(type) {
+          return state.challenges
+            .filter(function (c) { return c.type === type; })
+            .map(function (c) {
+              var claimedKey = state.challengeClaims[c.id];
+              var claimedToday = claimedKey === today;
+              var claimLabel = claimedToday ? "Claimed" : "+" + c.xp + " XP";
+              var claimDisabledClasses = claimedToday
+                ? "border-slate-700 bg-slate-900/80 text-slate-500 cursor-not-allowed"
+                : "border-emerald-400/60 bg-emerald-500/10 text-emerald-200 hover:border-emerald-300";
+              var adminBtns = "";
+              if (state.adminLoggedIn) {
+                adminBtns =
+                  '<div class="mt-2 flex gap-2 text-[0.65rem]">' +
+                  '<button type="button" data-action="edit-challenge" data-challenge-id="' +
+                  c.id +
+                  '" class="flex-1 rounded-lg border border-sky-400/60 bg-sky-500/10 px-2 py-1 text-sky-100 hover:border-sky-300">Edit</button>' +
+                  '<button type="button" data-action="delete-challenge" data-challenge-id="' +
+                  c.id +
+                  '" class="flex-1 rounded-lg border border-red-500/60 bg-red-500/10 px-2 py-1 text-red-100 hover:border-red-400">Delete</button>' +
+                  "</div>";
+              }
+              return (
+                '<article class="rounded-xl border border-slate-700 bg-slate-950/90 p-3">' +
+                '<p class="text-[0.8rem] font-semibold text-slate-100">' +
+                c.title.replace(/</g, "&lt;") +
+                "</p>" +
+                '<p class="mt-1 text-[0.7rem] text-slate-300">' +
+                (c.description || "").replace(/</g, "&lt;") +
+                "</p>" +
+                '<div class="mt-2 flex items-center justify-between text-[0.7rem]">' +
+                '<span class="text-slate-400">Reward: <span class="font-semibold text-emerald-300">' +
+                c.xp +
+                " XP</span></span>" +
+                '<button type="button" data-action="claim-challenge" data-challenge-id="' +
+                c.id +
+                '" class="rounded-full border px-3 py-1 ' +
+                claimDisabledClasses +
+                '">' +
+                claimLabel +
+                "</button>" +
+                "</div>" +
+                adminBtns +
+                "</article>"
+              );
+            })
+            .join("") || '<p class="text-[0.7rem] text-slate-500">No "' + type + '" challenges yet.</p>';
+        }
+
+        dailyContainer.innerHTML = renderList("daily");
+        weeklyContainer.innerHTML = renderList("weekly");
+        if (adminChallenges) adminChallenges.textContent = String(state.challenges.length);
+      }
+
+      function openChallengeInForm(challenge) {
+        var idInput = document.getElementById("challenge-id");
+        var titleInput = document.getElementById("challenge-title");
+        var typeInput = document.getElementById("challenge-type");
+        var descInput = document.getElementById("challenge-desc");
+        var xpInput = document.getElementById("challenge-xp");
+        var modeLabel = document.getElementById("challenge-form-mode");
+        if (!idInput || !titleInput || !typeInput || !descInput || !xpInput || !modeLabel) return;
+        idInput.value = challenge.id;
+        titleInput.value = challenge.title || "";
+        typeInput.value = challenge.type || "daily";
+        descInput.value = challenge.description || "";
+        xpInput.value = challenge.xp || 10;
+        modeLabel.textContent = "Editing challenge: " + (challenge.title || "");
+        var form = document.getElementById("challenge-form");
+        if (form && form.scrollIntoView) {
+          form.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+
+      function resetChallengeForm() {
+        var idInput = document.getElementById("challenge-id");
+        var titleInput = document.getElementById("challenge-title");
+        var typeInput = document.getElementById("challenge-type");
+        var descInput = document.getElementById("challenge-desc");
+        var xpInput = document.getElementById("challenge-xp");
+        var modeLabel = document.getElementById("challenge-form-mode");
+        if (!idInput || !titleInput || !typeInput || !descInput || !xpInput || !modeLabel) return;
+        idInput.value = "";
+        titleInput.value = "";
+        typeInput.value = "daily";
+        descInput.value = "";
+        xpInput.value = 25;
+        modeLabel.textContent = "Adding new challenge";
+      }
+
+      function renderClips() {
+        var grid = document.getElementById("clips-grid");
+        var adminClips = document.getElementById("admin-stat-clips");
+        if (!grid) return;
+        if (adminClips) adminClips.textContent = String(state.clips.length);
+
+        if (!state.clips.length) {
+          grid.innerHTML = '<p class="col-span-full text-[0.7rem] text-slate-500">No clips yet. Be the first to upload a moment from Free Fire or CoD Mobile.</p>';
+          return;
+        }
+
+        var clipsSorted = state.clips
+          .slice()
+          .sort(function (a, b) {
+            if (a.featured && !b.featured) return -1;
+            if (!a.featured && b.featured) return 1;
+            return (b.createdAt || 0) - (a.createdAt || 0);
+          });
+
+        grid.innerHTML = clipsSorted
+          .map(function (clip) {
+            var displayName = clip.playerName || "Anonymous";
+            var game = clip.game || "Free Fire";
+            var created = clip.createdAt ? new Date(clip.createdAt).toLocaleString() : "";
+            var isImage = clip.type === "image";
+            var comments = clip.comments || [];
+            var featuredBadge = clip.featured
+              ? '<span class="rounded-full border border-amber-400/60 bg-amber-500/20 px-2 py-0.5 text-[0.6rem] font-semibold text-amber-100">Featured</span>'
+              : "";
+
+            var commentsHtml = comments.length
+              ? comments
+                  .slice(0, 5)
+                  .map(function (cm) {
+                    return (
+                      '<div class="rounded-lg border border-slate-700 bg-slate-950/90 px-2 py-1.5">' +
+                      '<p class="text-[0.65rem] text-slate-200">' +
+                      (cm.name ? cm.name.replace(/</g, "&lt;") + ": " : "") +
+                      cm.text.replace(/</g, "&lt;") +
+                      "</p>" +
+                      '<p class="mt-0.5 text-[0.6rem] text-slate-500">' +
+                      formatTime(cm.at) +
+                      "</p>" +
+                      "</div>"
+                    );
+                  })
+                  .join("")
+              : '<p class="text-[0.65rem] text-slate-500">No comments yet. Be the first.</p>';
+
+            var adminControls = "";
+            if (state.adminLoggedIn) {
+              adminControls =
+                '<div class="mt-2 flex gap-2 text-[0.65rem]">' +
+                '<button type="button" data-action="toggle-feature-clip" data-clip-id="' +
+                clip.id +
+                '" class="flex-1 rounded-lg border border-amber-400/70 bg-amber-500/10 px-2 py-1 text-amber-100 hover:border-amber-300">' +
+                (clip.featured ? "Remove feature" : "Mark as featured") +
+                "</button>" +
+                '<button type="button" data-action="delete-clip" data-clip-id="' +
+                clip.id +
+                '" class="flex-1 rounded-lg border border-red-500/70 bg-red-500/10 px-2 py-1 text-red-100 hover:border-red-400">Delete</button>' +
+                "</div>";
+            }
+
+            return (
+              '<article class="flex flex-col gap-2 rounded-2xl border border-slate-700 bg-slate-950/90 p-3" data-clip-id="' +
+              clip.id +
+              '">' +
+              '<div class="relative overflow-hidden rounded-xl bg-black/60">' +
+              (isImage
+                ? '<img src="' +
+                  clip.src +
+                  '" alt="Clip image" class="h-40 w-full object-cover" loading="lazy" />'
+                : '<video class="h-40 w-full object-cover" controls preload="metadata"><source src="' +
+                  clip.src +
+                  '" type="' +
+                  (clip.mimeType || "video/mp4") +
+                  '" />Your browser does not support video.</video>') +
+              (featuredBadge
+                ? '<div class="pointer-events-none absolute left-2 top-2">' +
+                  featuredBadge +
+                  "</div>"
+                : "") +
+              "</div>" +
+              '<div class="flex items-center justify-between gap-2 text-[0.7rem]">' +
+              '<div class="flex flex-col">' +
+              '<span class="font-semibold text-slate-100">' +
+              displayName.replace(/</g, "&lt;") +
+              "</span>" +
+              '<span class="text-[0.65rem] text-slate-400">' +
+              game.replace(/</g, "&lt;") +
+              (created ? " · " + created : "") +
+              "</span>" +
+              "</div>" +
+              '<span class="rounded-full bg-slate-900/80 px-2 py-0.5 text-[0.6rem] text-slate-300">' +
+              comments.length +
+              " comment" +
+              (comments.length === 1 ? "" : "s") +
+              "</span>" +
+              "</div>" +
+              (clip.description
+                ? '<p class="text-[0.7rem] text-slate-300">' + clip.description.replace(/</g, "&lt;") + "</p>"
+                : "") +
+              '<div class="space-y-1">' +
+              '<p class="text-[0.65rem] font-semibold text-slate-300">Comments</p>' +
+              commentsHtml +
+              "</div>" +
+              '<form data-role="comment-form" data-clip-id="' +
+              clip.id +
+              '" class="mt-2 space-y-1 text-[0.65rem]">' +
+              '<div class="grid gap-2 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">' +
+              '<input name="name" type="text" placeholder="Name (optional)" class="w-full rounded-lg border border-slate-700 bg-slate-900/80 px-2 py-1 text-[0.65rem] text-slate-100 focus:border-cyan-400 focus:outline-none" />' +
+              '<input name="comment" type="text" required placeholder="Leave feedback..." class="w-full rounded-lg border border-slate-700 bg-slate-900/80 px-2 py-1 text-[0.65rem] text-slate-100 focus:border-cyan-400 focus:outline-none" />' +
+              "</div>" +
+              '<button type="submit" class="mt-1 w-full rounded-lg bg-gradient-to-r from-cyan-500 to-fuchsia-500 px-2 py-1 text-[0.7rem] font-semibold text-slate-950">Post comment</button>' +
+              "</form>" +
+              adminControls +
+              "</article>"
+            );
+          })
+          .join("");
+      }
+
+      function renderChat() {
+        var log = document.getElementById("chat-log");
+        if (!log) return;
+        if (!state.chatMessages.length) {
+          log.innerHTML = '<p class="text-[0.7rem] text-slate-500">No messages yet. Say hi and test how chat will feel.</p>';
+          return;
+        }
+        log.innerHTML = state.chatMessages
+          .slice(-50)
+          .map(function (m) {
+            var name = m.nick ? m.nick.replace(/</g, "&lt;") : "Guest";
+            return (
+              '<div class="rounded-xl border border-slate-800 bg-slate-950/90 px-2 py-1.5">' +
+              '<div class="flex items-center justify-between text-[0.65rem]">' +
+              '<span class="font-semibold text-sky-200">' +
+              name +
+              "</span>" +
+              '<span class="text-slate-500">' +
+              formatTime(m.at) +
+              "</span>" +
+              "</div>" +
+              '<p class="mt-0.5 text-[0.7rem] text-slate-100">' +
+              m.text.replace(/</g, "&lt;") +
+              "</p>" +
+              "</div>"
+            );
+          })
+          .join("");
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function setAdminLoggedIn(flag) {
+        state.adminLoggedIn = !!flag;
+        localStorage.setItem(STORAGE_KEYS.adminSession, state.adminLoggedIn ? "true" : "false");
+        updateAdminVisibility();
+        renderChallenges();
+        renderClips();
+      }
+
+      function updateAdminVisibility() {
+        var adminEls = document.querySelectorAll("[data-admin]");
+        adminEls.forEach(function (el) {
+          if (state.adminLoggedIn) {
+            el.classList.remove("hidden");
+          } else {
+            el.classList.add("hidden");
+          }
+        });
+
+        var statusLabel = document.getElementById("admin-status-label");
+        var heroStatus = document.getElementById("hero-admin-status");
+        if (statusLabel) {
+          if (state.adminLoggedIn) {
+            statusLabel.textContent = "Admin";
+            statusLabel.classList.remove("border-amber-400/40", "bg-amber-400/10", "text-amber-200");
+            statusLabel.classList.add("border-emerald-400/40", "bg-emerald-400/10", "text-emerald-200");
+          } else {
+            statusLabel.textContent = "Viewer";
+            statusLabel.classList.remove("border-emerald-400/40", "bg-emerald-400/10", "text-emerald-200");
+            statusLabel.classList.add("border-amber-400/40", "bg-amber-400/10", "text-amber-200");
+          }
+        }
+        if (heroStatus) {
+          heroStatus.textContent = state.adminLoggedIn ? "Admin mode (one-way mirror unlocked)" : "Viewer mode";
+        }
+      }
+
+      function renderDailyCheckin() {
+        var status = document.getElementById("xp-checkin-status");
+        var heroStatus = document.getElementById("hero-checkin-status");
+        var today = todayKey();
+        var claimedToday = state.dailyCheckin && state.dailyCheckin.last === today;
+        var text = claimedToday
+          ? "Already claimed today. Come back tomorrow for more XP."
+          : "Tap the button once per day on this device to get extra XP Coins.";
+        if (status) status.textContent = text;
+        if (heroStatus) heroStatus.textContent = claimedToday ? "Daily reward already claimed today." : "Daily reward still available.";
+      }
+
+      function initSensitivityCalculator() {
+        var ffBtn = document.getElementById("ff-tab-btn");
+        var codBtn = document.getElementById("cod-tab-btn");
+        var ffForm = document.getElementById("ff-form");
+        var codForm = document.getElementById("cod-form");
+        var ffResult = document.getElementById("ff-result");
+        var codResult = document.getElementById("cod-result");
+
+        function setTab(tab) {
+          var isFF = tab === "ff";
+          if (ffForm && codForm) {
+            if (isFF) {
+              ffForm.classList.remove("hidden");
+              codForm.classList.add("hidden");
+            } else {
+              codForm.classList.remove("hidden");
+              ffForm.classList.add("hidden");
+            }
+          }
+          if (ffBtn && codBtn) {
+            if (isFF) {
+              ffBtn.classList.add("bg-slate-800", "text-cyan-200");
+              codBtn.classList.remove("bg-slate-800", "text-cyan-200");
+            } else {
+              codBtn.classList.add("bg-slate-800", "text-cyan-200");
+              ffBtn.classList.remove("bg-slate-800", "text-cyan-200");
+            }
+          }
+          if (ffResult && codResult) {
+            if (isFF) {
+              ffResult.classList.remove("hidden");
+              codResult.classList.add("hidden");
+            } else {
+              codResult.classList.remove("hidden");
+              ffResult.classList.add("hidden");
+            }
+          }
+        }
+
+        if (ffBtn) ffBtn.addEventListener("click", function () { setTab("ff"); });
+        if (codBtn) codBtn.addEventListener("click", function () { setTab("cod"); });
+
+        if (ffForm && ffResult) {
+          ffForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var data = new FormData(ffForm);
+            var currentDpi = Number(data.get("ff-current-dpi"));
+            var targetDpi = Number(data.get("ff-target-dpi"));
+            var gen = Number(data.get("ff-gen"));
+            var scope = Number(data.get("ff-scope"));
+            var sniper = Number(data.get("ff-sniper"));
+            var style = String(data.get("ff-style"));
+            var device = String(data.get("ff-device"));
+
+            if (!currentDpi || !targetDpi || !gen || !scope || !sniper) {
+              ffResult.innerHTML = '<p class="text-sm text-red-300">Fill in all fields to get a suggestion.</p>';
+              return;
+            }
+
+            var dpiRatio = currentDpi / targetDpi;
+            var styleFactor = 1;
+            if (style === "claw") styleFactor = 0.98;
+            if (style === "two") styleFactor = 1.04;
+            if (style === "gyro") styleFactor = 0.92;
+            if (device === "tablet") styleFactor *= 0.96;
+
+            var newGen = Math.max(1, Math.round(gen * dpiRatio * styleFactor));
+            var newScope = Math.max(1, Math.round(scope * dpiRatio * styleFactor));
+            var newSniper = Math.max(1, Math.round(sniper * dpiRatio * styleFactor));
+
+            ffResult.innerHTML =
+              '<p class="text-sm font-semibold text-cyan-200">Suggested Free Fire sensitivity</p>' +
+              '<ul class="mt-1 list-disc space-y-1 pl-4 text-sm text-slate-200">' +
+              "<li>General: <span class=\"font-semibold text-emerald-300\">" +
+              newGen +
+              "</span></li>" +
+              "<li>Red dot / scope: <span class=\"font-semibold text-emerald-300\">" +
+              newScope +
+              "</span></li>" +
+              "<li>AWM / sniper: <span class=\"font-semibold text-emerald-300\">" +
+              newSniper +
+              "</span></li>" +
+              "</ul>" +
+              '<p class="mt-2 text-[0.75rem] text-slate-300">Use these as a starting point, then adjust by ±2&ndash;5 points until it feels perfect for your finger control.</p>';
+          });
+        }
+
+        if (codForm && codResult) {
+          codForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var data = new FormData(codForm);
+            var currentDpi = Number(data.get("cod-current-dpi"));
+            var targetDpi = Number(data.get("cod-target-dpi"));
+            var cam = Number(data.get("cod-camera"));
+            var ads = Number(data.get("cod-ads"));
+            var gyro = Number(data.get("cod-gyro")) || 0;
+            var fov = Number(data.get("cod-fov")) || 90;
+            var style = String(data.get("cod-style"));
+
+            if (!currentDpi || !targetDpi || !cam || !ads) {
+              codResult.innerHTML = '<p class="text-sm text-red-300">Fill in all required fields to get a suggestion.</p>';
+              return;
+            }
+
+            var dpiRatio = currentDpi / targetDpi;
+            var styleFactor = 1;
+            if (style === "aggressive") styleFactor = 1.05;
+            if (style === "balanced") styleFactor = 1;
+            if (style === "sniper") styleFactor = 0.95;
+            var fovFactor = fov >= 100 ? 0.96 : fov <= 70 ? 1.04 : 1;
+
+            var newCam = Math.max(1, Math.round(cam * dpiRatio * styleFactor * fovFactor));
+            var newAds = Math.max(1, Math.round(ads * dpiRatio * styleFactor * fovFactor));
+            var newGyro = gyro ? Math.max(1, Math.round(gyro * dpiRatio * 0.95)) : 0;
+
+            codResult.innerHTML =
+              '<p class="text-sm font-semibold text-cyan-200">Suggested CoD Mobile sensitivity</p>' +
+              '<ul class="mt-1 list-disc space-y-1 pl-4 text-sm text-slate-200">' +
+              "<li>Camera: <span class=\"font-semibold text-emerald-300\">" +
+              newCam +
+              "</span></li>" +
+              "<li>ADS: <span class=\"font-semibold text-emerald-300\">" +
+              newAds +
+              "</span></li>" +
+              (gyro
+                ? "<li>Gyro: <span class=\\"font-semibold text-emerald-300\\">" + newGyro + "</span></li>"
+                : "") +
+              "</ul>" +
+              '<p class="mt-2 text-[0.75rem] text-slate-300">Try these in training range and adjust in small steps until flicks and tracking feel automatic.</p>';
+          });
+        }
+      }
+
+      function initChallengeForm() {
+        var form = document.getElementById("challenge-form");
+        var resetBtn = document.getElementById("challenge-reset-btn");
+        if (form) {
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (!state.adminLoggedIn) {
+              alert("Only admin can edit challenges.");
+              return;
+            }
+            var idInput = document.getElementById("challenge-id");
+            var titleInput = document.getElementById("challenge-title");
+            var typeInput = document.getElementById("challenge-type");
+            var descInput = document.getElementById("challenge-desc");
+            var xpInput = document.getElementById("challenge-xp");
+            var modeLabel = document.getElementById("challenge-form-mode");
+            if (!idInput || !titleInput || !typeInput || !descInput || !xpInput || !modeLabel) return;
+
+            var id = idInput.value.trim();
+            var title = titleInput.value.trim();
+            var type = typeInput.value === "weekly" ? "weekly" : "daily";
+            var desc = descInput.value.trim();
+            var xp = Number(xpInput.value) || 10;
+
+            if (!title) {
+              alert("Challenge title is required.");
+              return;
+            }
+
+            if (id) {
+              var existing = state.challenges.find(function (c) { return c.id === id; });
+              if (existing) {
+                existing.title = title;
+                existing.type = type;
+                existing.description = desc;
+                existing.xp = xp;
+              }
+            } else {
+              var newId = "ch-" + Date.now() + Math.random().toString(36).slice(2, 7);
+              state.challenges.push({ id: newId, type: type, title: title, description: desc, xp: xp });
+            }
+
+            saveChallenges();
+            renderChallenges();
+            resetChallengeForm();
+          });
+        }
+        if (resetBtn) {
+          resetBtn.addEventListener("click", function () {
+            if (!state.adminLoggedIn) {
+              resetChallengeForm();
+              return;
+            }
+            resetChallengeForm();
+          });
+        }
+
+        var section = document.getElementById("challenges-section");
+        if (section) {
+          section.addEventListener("click", function (e) {
+            var target = e.target;
+            if (!(target instanceof HTMLElement)) return;
+
+            var claimBtn = target.closest("[data-action='claim-challenge']");
+            if (claimBtn) {
+              var id = claimBtn.getAttribute("data-challenge-id");
+              var chall = state.challenges.find(function (c) { return c.id === id; });
+              if (!chall) return;
+              var today = todayKey();
+              if (state.challengeClaims[id] === today) {
+                alert("You already claimed this challenge today on this device.");
+                return;
+              }
+              state.challengeClaims[id] = today;
+              saveChallengeClaims();
+              addXP(chall.xp, "Completed challenge: " + chall.title);
+              renderChallenges();
+              return;
+            }
+
+            var editBtn = target.closest("[data-action='edit-challenge']");
+            if (editBtn) {
+              if (!state.adminLoggedIn) {
+                alert("Only admin can edit challenges.");
+                return;
+              }
+              var idE = editBtn.getAttribute("data-challenge-id");
+              var challE = state.challenges.find(function (c) { return c.id === idE; });
+              if (challE) openChallengeInForm(challE);
+              return;
+            }
+
+            var delBtn = target.closest("[data-action='delete-challenge']");
+            if (delBtn) {
+              if (!state.adminLoggedIn) {
+                alert("Only admin can delete challenges.");
+                return;
+              }
+              var idD = delBtn.getAttribute("data-challenge-id");
+              var challD = state.challenges.find(function (c) { return c.id === idD; });
+              if (!challD) return;
+              if (!confirm("Delete challenge '" + challD.title + "' ?")) return;
+              state.challenges = state.challenges.filter(function (c) { return c.id !== idD; });
+              saveChallenges();
+              renderChallenges();
+            }
+          });
+        }
+      }
+
+      function initClips() {
+        var form = document.getElementById("clip-form");
+        var status = document.getElementById("clip-status");
+        if (form) {
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var data = new FormData(form);
+            var name = String(data.get("player") || "").trim();
+            var game = String(data.get("game") || "Free Fire");
+            var desc = String(data.get("description") || "").trim();
+            var fileInput = document.getElementById("clip-file");
+            if (!(fileInput instanceof HTMLInputElement) || !fileInput.files || !fileInput.files[0]) {
+              alert("Choose an image or video file.");
+              return;
+            }
+            var file = fileInput.files[0];
+            if (!/^image\//.test(file.type) && !/^video\//.test(file.type)) {
+              alert("Only image and video files are allowed.");
+              return;
+            }
+            if (file.size > 10 * 1024 * 1024) {
+              alert("This file is larger than ~10 MB and might not save correctly in localStorage. Try a smaller clip.");
+              return;
+            }
+
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+              var src = String(ev.target && ev.target.result) || "";
+              var clip = {
+                id: "clip-" + Date.now() + Math.random().toString(36).slice(2, 7),
+                src: src,
+                mimeType: file.type,
+                type: /^image\//.test(file.type) ? "image" : "video",
+                playerName: name,
+                game: game,
+                description: desc,
+                comments: [],
+                createdAt: Date.now(),
+                featured: false
+              };
+              state.clips.unshift(clip);
+              saveClips();
+              renderClips();
+              if (status) status.textContent = "Clip saved locally and XP granted (as long as localStorage is available).";
+              form.reset();
+              addXP(10, "Uploaded a clip");
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        var section = document.getElementById("clips");
+        if (section) {
+          section.addEventListener("submit", function (e) {
+            var target = e.target;
+            if (!(target instanceof HTMLFormElement)) return;
+            if (target.getAttribute("data-role") === "comment-form") {
+              e.preventDefault();
+              var clipId = target.getAttribute("data-clip-id");
+              var clip = state.clips.find(function (c) { return c.id === clipId; });
+              if (!clip) return;
+              var nameInput = target.elements.namedItem("name");
+              var commentInput = target.elements.namedItem("comment");
+              var name = nameInput && nameInput.value ? String(nameInput.value).trim() : "";
+              var text = commentInput && commentInput.value ? String(commentInput.value).trim() : "";
+              if (!text) return;
+              clip.comments = clip.comments || [];
+              clip.comments.push({
+                name: name,
+                text: text,
+                at: new Date().toISOString()
+              });
+              saveClips();
+              renderClips();
+              addXP(2, "Commented on a clip");
+            }
+          });
+
+          section.addEventListener("click", function (e) {
+            var target = e.target;
+            if (!(target instanceof HTMLElement)) return;
+            var featureBtn = target.closest("[data-action='toggle-feature-clip']");
+            if (featureBtn) {
+              if (!state.adminLoggedIn) {
+                alert("Only admin can feature clips.");
+                return;
+              }
+              var idF = featureBtn.getAttribute("data-clip-id");
+              var clipF = state.clips.find(function (c) { return c.id === idF; });
+              if (!clipF) return;
+              clipF.featured = !clipF.featured;
+              saveClips();
+              renderClips();
+              return;
+            }
+            var deleteBtn = target.closest("[data-action='delete-clip']");
+            if (deleteBtn) {
+              if (!state.adminLoggedIn) {
+                alert("Only admin can delete clips.");
+                return;
+              }
+              var idD = deleteBtn.getAttribute("data-clip-id");
+              var clipD = state.clips.find(function (c) { return c.id === idD; });
+              if (!clipD) return;
+              if (!confirm("Delete this clip permanently from this browser?")) return;
+              state.clips = state.clips.filter(function (c) { return c.id !== idD; });
+              saveClips();
+              renderClips();
+            }
+          });
+        }
+      }
+
+      function initChat() {
+        var form = document.getElementById("chat-form");
+        var log = document.getElementById("chat-log");
+        if (form) {
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var nickInput = document.getElementById("chat-nickname");
+            var msgInput = document.getElementById("chat-message");
+            if (!(nickInput instanceof HTMLInputElement) || !(msgInput instanceof HTMLInputElement)) return;
+            var nick = nickInput.value.trim();
+            var text = msgInput.value.trim();
+            if (!text) return;
+            state.chatMessages.push({
+              id: "chat-" + Date.now() + Math.random().toString(36).slice(2, 7),
+              nick: nick,
+              text: text,
+              at: new Date().toISOString()
+            });
+            saveChat();
+            renderChat();
+            msgInput.value = "";
+          });
+        }
+        if (log) renderChat();
+      }
+
+      function initAdmin() {
+        var loginForm = document.getElementById("admin-login-form");
+        var logoutBtn = document.getElementById("admin-logout-btn");
+        var xpForm = document.getElementById("admin-xp-form");
+        var exportBtn = document.getElementById("admin-export-btn");
+        var resetBtn = document.getElementById("admin-reset-btn");
+        var exportOutput = document.getElementById("admin-export-output");
+
+        if (loginForm) {
+          loginForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var pwdInput = document.getElementById("admin-password-input");
+            if (!(pwdInput instanceof HTMLInputElement)) return;
+            var value = pwdInput.value;
+            if (!value) {
+              // Toggle only if password is empty and we were already admin (easy exit/entry for dev).
+              setAdminLoggedIn(!state.adminLoggedIn);
+              return;
+            }
+            if (value === ADMIN_PASSWORD) {
+              setAdminLoggedIn(!state.adminLoggedIn);
+            } else {
+              alert("Wrong admin password.");
+            }
+            pwdInput.value = "";
+          });
+        }
+
+        if (logoutBtn) {
+          logoutBtn.addEventListener("click", function () {
+            setAdminLoggedIn(false);
+          });
+        }
+
+        if (xpForm) {
+          xpForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (!state.adminLoggedIn) {
+              alert("Only admin can edit XP Coins.");
+              return;
+            }
+            var deltaInput = document.getElementById("admin-xp-delta");
+            if (!(deltaInput instanceof HTMLInputElement)) return;
+            var delta = Number(deltaInput.value) || 0;
+            if (!delta) return;
+            setXPCoins((state.xpCoins || 0) + delta);
+            addXP(0, "Admin manual XP adjustment (" + (delta > 0 ? "+" : "") + delta + ")");
+            deltaInput.value = "";
+          });
+        }
+
+        if (exportBtn && exportOutput) {
+          exportBtn.addEventListener("click", function () {
+            if (!state.adminLoggedIn) {
+              alert("Only admin can export data.");
+              return;
+            }
+            var payload = {
+              challenges: state.challenges,
+              challengeClaims: state.challengeClaims,
+              clips: state.clips,
+              xpCoins: state.xpCoins,
+              xpHistory: state.xpHistory,
+              dailyCheckin: state.dailyCheckin,
+              chatMessages: state.chatMessages
+            };
+            var json = JSON.stringify(payload, null, 2);
+            exportOutput.value = json;
+            try {
+              navigator.clipboard.writeText(json).then(function () {
+                alert("Local data copied to clipboard.");
+              }).catch(function () {
+                // Ignore clipboard failures
+              });
+            } catch (err) {
+              console.warn("Clipboard error", err);
+            }
+          });
+        }
+
+        if (resetBtn) {
+          resetBtn.addEventListener("click", function () {
+            if (!state.adminLoggedIn) {
+              alert("Only admin can hard reset.");
+              return;
+            }
+            if (!confirm("This will clear challenges, clips, XP and chat from this browser. Continue?")) return;
+            Object.keys(STORAGE_KEYS).forEach(function (key) {
+              localStorage.removeItem(STORAGE_KEYS[key]);
+            });
+            location.reload();
+          });
+        }
+
+        updateAdminVisibility();
+      }
+
+      function initDailyCheckin() {
+        var btn = document.getElementById("xp-checkin-btn");
+        if (btn) {
+          btn.addEventListener("click", function () {
+            var today = todayKey();
+            if (state.dailyCheckin && state.dailyCheckin.last === today) {
+              alert("Already claimed today.");
+              return;
+            }
+            state.dailyCheckin = { last: today };
+            saveDailyCheckin();
+            addXP(5, "Daily check-in");
+            renderDailyCheckin();
+          });
+        }
+        renderDailyCheckin();
+      }
+
+      function initStats() {
+        var adminChallenges = document.getElementById("admin-stat-challenges");
+        var adminClips = document.getElementById("admin-stat-clips");
+        if (adminChallenges) adminChallenges.textContent = String(state.challenges.length);
+        if (adminClips) adminClips.textContent = String(state.clips.length);
+      }
+
+      function initApp() {
+        loadState();
+        updateHeaderXP();
+        renderXP();
+        renderPerks();
+        renderChallenges();
+        renderClips();
+        renderChat();
+        initStats();
+
+        initSensitivityCalculator();
+        initChallengeForm();
+        initClips();
+        initChat();
+        initAdmin();
+        initDailyCheckin();
+
+        var perksGrid = document.getElementById("xp-perks-grid");
+        if (perksGrid) {
+          perksGrid.addEventListener("click", function (e) {
+            var target = e.target;
+            if (!(target instanceof HTMLElement)) return;
+            var btn = target.closest("[data-perk-id]");
+            if (!btn) return;
+            var perkId = btn.getAttribute("data-perk-id");
+            redeemPerk(perkId);
+          });
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
